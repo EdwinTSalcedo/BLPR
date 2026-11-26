@@ -222,8 +222,8 @@ class VoteBuffer:
         vlm_flags = stats[winner]["vlm"]
         self._best       = (winner, all(vlm_flags))
         self._best_votes = votes
-
-        if votes >= MIN_VOTES_TO_LOCK:
+        
+        if votes >= MIN_VOTES_TO_LOCK and len(winner) >= self._min_chars
             self._locked = self._best
         else:
             weighted_text = self._weighted_character_consensus()
