@@ -47,7 +47,7 @@ The BLPR pipeline consists of five steps:
 
 ```bash
 git clone --recursive git@github.com:EdwinTSalcedo/BLPR.git blpr
-cd blpr
+cd BLPR
 ```
 
 Using `requirements.txt`:
