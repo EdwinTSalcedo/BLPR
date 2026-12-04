@@ -1,0 +1,61 @@
+BLPR Academic Research License, version 1.0
+
+Copyright 2026 Universidad Catolica Boliviana San Pablo and
+Queen Mary University of London
+
+1. Scope
+
+This license covers the BLPR project materials made available by the copyright
+holders, including source code, scripts, software, configuration files,
+documentation, figures, images, trained model weights, datasets and
+annotations, in any format (the "Materials"). It applies only to rights that
+the copyright holders are entitled to grant.
+
+2. Permitted use
+
+Subject to this license, permission is granted to use, reproduce, modify and
+redistribute the Materials and modifications of them solely for non-commercial
+academic research and education. Commercial use and use for other purposes
+require prior written permission from the copyright holders. Permission
+requests can be sent to e.r.salcedoaliaga@qmul.ac.uk.
+
+3. Required citation and notices
+
+Every reuse of the Materials or modifications of them must acknowledge the
+BLPR project and cite the following paper:
+
+  Auza Banegas, G. J., Calvimontes Vera, D. A., Condori Peredo, N. L.,
+  Salcedo, E., and Castro Sandoval, S. S. (2027). BLPR: Robust License Plate
+  Recognition Under Viewpoint and Illumination Variations via Confidence-Driven
+  VLM Fallback. In Advances in Soft Computing, MICAI 2026, Lecture Notes in
+  Computer Science, vol. 17150, pp. 458-484. Springer.
+  https://doi.org/10.1007/978-3-032-44179-9_28
+
+Include the citation in each publication, presentation, report, documentation,
+repository, or other material that describes, incorporates, or accompanies the
+reuse. If the reuse produces no such material, record the citation in the
+associated research or teaching records. Redistributed copies and modifications
+must retain this license, the copyright notice, and applicable attribution
+notices, and must identify any modifications made.
+
+4. BLPR datasets
+
+Access to and use of BLPR-A, BLPR-B, BLPR-C and BLPR-D are also subject to the
+BLPR Dataset License Agreement provided with the project. That agreement
+requires an approved request and signed agreement, and imposes additional
+conditions, including restrictions on modification and redistribution. Where
+its terms are more restrictive, those terms apply to the datasets. This license
+does not grant access to a dataset or waive those additional conditions.
+
+5. Other rights
+
+Third-party materials may be subject to their own terms; this license does not
+grant rights that the copyright holders cannot grant. Rights granted under
+another applicable license or agreement remain subject to its terms.
+
+6. Disclaimer
+
+The Materials are provided "AS IS", without warranties of any kind, express or
+implied. To the extent permitted by applicable law, the copyright holders are
+not liable for any claim, damages, or other liability arising from use of the
+Materials.

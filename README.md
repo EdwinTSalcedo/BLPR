@@ -1,9 +1,11 @@
 <h1 align="center">BLPR: Robust License Plate Recognition under Viewpoint and Illumination Variations via Confidence-Driven VLM Fallback</h1>
 
 <p align="center">
+  <a href="https://edwinsalcedo.com/blpr"><img src="https://img.shields.io/badge/%F0%9F%8C%8E%20Website-Official%20Page-blue" alt="Website — Official Page" height="16"></a>
   <a href="https://doi.org/10.1007/978-3-032-44179-9_28"><img src="https://img.shields.io/badge/%F0%9F%93%8E%20Paper-PDF-red" alt="Paper" height="16"></a>
   <a href="https://arxiv.org/abs/2604.09927"><img src="https://img.shields.io/badge/%F0%9F%93%8E%20arXiv-2604.09927-b31b1b" alt="arXiv" height="16"></a>
   <a href="#blpr-dataset"><img src="https://img.shields.io/badge/%F0%9F%97%83%EF%B8%8F%20Dataset-BLPR-blue" alt="Dataset" height="16"></a>
+  <a href="https://youtu.be/3bNdDPY3axI"><img src="https://img.shields.io/badge/Video%20demo-YouTube-red" alt="Video demo on YouTube" height="16"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/%F0%9F%93%84%20License-Academic-blue" alt="License" height="16"></a>
 </p>
 
@@ -12,7 +14,7 @@
 
 > 🎉🎉🎉 Our paper was presented at the 25th Mexican International Conference on Artificial Intelligence (MICAI), held in Chihuahua, Mexico 🇲🇽, from 2–6 November 2026.
 
-<p align="center"><img src="assets/animation/pipeline-animated.svg" width="90%" alt="BLPR pipeline with animated arrows"></p>
+<p align="center"><img src="web/assets/branding/logo.webp" width="300" alt="BLPR logo"></p>
 
 <div align="center">
 <a href="#overview">Overview</a> | <a href="#pipeline">Pipeline</a> | <a href="#installation">Installation</a> | <a href="#inference">Inference</a> | <a href="#blpr-dataset">Dataset</a> | <a href="#results">Results</a> | <a href="#demo">Demo</a>
@@ -22,6 +24,8 @@
 ## Overview
 
 **BLPR** is a modular License Plate Detection and Recognition (LPDR) framework for Bolivian license plates in unconstrained urban environments, BLPR addresses two major challenges in real-world recognition: viewpoint distortion and illumination variation. The framework integrates YOLO-based vehicle and license plate detection, adaptive geometric rectification, illumination-aware photometric correction, YOLO-based character recognition, and a confidence-driven Gemma 3 4B vision-language model (VLM) fallback for ambiguous cases. It is evaluated on the BLPR dataset suite, the first Bolivian LPDR dataset developed for academic research, providing an open-source foundation for further research and practical applications.
+
+<p align="center"><img src="assets/animation/pipeline-animated.svg" width="90%" alt="BLPR pipeline with animated arrows"></p>
 
 ### Contributions
 
@@ -147,7 +151,7 @@ The BLPR dataset suite is designed to support detection, OCR, robustness evaluat
 
 | Dataset | Samples | Type | Main Use |
 |---------|---------|------|----------|
-| BLPR-A | 3,541 | Real street images | Vehicle and plate detection under La Paz street conditions, with car and plate annotations. |
+| BLPR-A | 3,541 | Real street images | Vehicle and plate detection under La Paz street conditions, with 12,544 bounding boxes: 7,308 cars and 5,236 license plates. |
 | BLPR-B | 49,392 | Synthetic Blender renders | Viewpoint, illumination, obstruction, and weather variation for detector pretraining. |
 | BLPR-C | 520 original / 1,374 balanced / 9,615 augmented | Real and augmented plate crops | Character-level OCR training with class balancing and geometric/noise augmentation. |
 | BLPR-D | 727 | Real street images | Calibration and held-out evaluation subsets with plate text; held-out data includes lux, distance, and angle metadata. |
@@ -156,7 +160,7 @@ The BLPR dataset suite is designed to support detection, OCR, robustness evaluat
 
 The BLPR dataset is released for academic research only and is free to researchers from educational or research institutes for **non-commercial purposes**.
 
-To be able to download the dataset, please read carefully [**this license agreement**](./license-agreement.pdf), fill it out, and send it back to the first author ([e.r.salcedoaliaga@qmul.ac.uk](mailto:e.r.salcedoaliaga@qmul.ac.uk)). **Your e-mail must be sent from a valid university account** (.edu, .ac or similar).
+To request access, read and complete [**the dataset license agreement**](./license-agreement.pdf), then email the signed agreement to [Edwin Salcedo](mailto:e.r.salcedoaliaga@qmul.ac.uk) or [Guillermo J. Auza Banegas](mailto:guillermo.auza@ucb.edu.bo). Use the subject line **BLPR Dataset Access Request** and send the email from a valid university account (.edu, .ac or similar). Requests are for non-commercial academic research by researchers at educational or research institutes.
 
 In general, you will receive a download link within 1-5 business days. If you do not receive it within this timeframe, please check your spam/junk folder. Failure to follow the instructions above may result in no response.
 
@@ -252,8 +256,7 @@ BLPR/
 ├── docs/                         # local paper files, ignored by Git
 ├── scripts/
 │   ├── animate_pipeline.py
-│   ├── pipeline.jpg
-│   └── face_anonymisation/       # face anonymization and BLPR-D release tools
+│   └── pipeline.jpg
 ├── models/
 │   ├── best_lpd.pt
 │   └── best_lpr.pt
@@ -265,6 +268,8 @@ BLPR/
 ```
 
 ## Demo
+
+[Watch the BLPR video demo on YouTube](https://youtu.be/3bNdDPY3axI).
 
 The images below show three example outputs from the BLPR inference pipeline.
 

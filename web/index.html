@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#424242">
+  <meta name="description" content="BLPR: a Bolivian license plate recognition framework and four-part research dataset for challenging viewpoints and illumination conditions.">
+  <meta property="og:title" content="BLPR — Robust License Plate Recognition">
+  <meta property="og:description" content="Explore the BLPR framework, annotated dataset samples, and resources for academic research.">
+  <meta property="og:type" content="website">
+  <title>BLPR: Robust License Plate Recognition</title>
+  <link rel="icon" href="assets/branding/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles/site.css">
+  <script src="scripts/dataset-data.js" defer></script>
+  <script src="scripts/i18n.js" defer></script>
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell container">
+      <a class="brand" href="#introduction" aria-label="BLPR home">
+        <span>BLPR</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#introduction" aria-current="location">Introduction</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#team">Team</a>
+        <a href="#citation">Citation</a>
+        <div class="language-switcher">
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Choose language" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options">
+            <span id="language-flag" aria-hidden="true">🇬🇧</span><span id="language-current">ENG</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <div class="language-options" id="language-options" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-language="en" lang="en"><span aria-hidden="true">🇬🇧</span> English</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-language="es" lang="es"><span aria-hidden="true">🇪🇸</span> Español</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="introduction" aria-labelledby="project-title">
+      <div class="hero container">
+        <div class="hero-copy">
+          <div class="project-heading">
+            <img class="project-logo" src="assets/branding/logo.webp" alt="" width="152" height="152">
+            <h1 id="project-title">BLPR: Robust License Plate Recognition</h1>
+          </div>
+          <p class="hero-description">BLPR is the first open-source dataset and computer vision-based recognition system for Bolivian license plates. Trained on real street scenes from La Paz and synthetic images, the system reads plates at steep angles and in low light, using a vision-language model for ambiguous cases.</p>
+          <div class="button-row">
+            <a class="button resource-button" href="https://doi.org/10.1007/978-3-032-44179-9_28" aria-label="Read the paper"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+            <a class="button resource-button" href="#access" aria-label="Access the dataset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>Dataset</span></a>
+            <a class="button resource-button" href="https://github.com/EdwinTSalcedo/BLPR" aria-label="Source code"><svg class="filled-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 .1.66 1.77 3.27 1.12.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.31 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.46 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>Code</span></a>
+            <a class="button resource-button" href="https://youtu.be/3bNdDPY3axI" aria-label="Watch the video demo on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg><span>Video demo</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <video id="intro-demo" class="hero-demo" controls muted playsinline preload="metadata" poster="assets/demo/poster.jpg" width="1280" height="720" aria-label="BLPR video demo showing vehicle and license plate detection with recognized plate text">
+            <source src="assets/demo/demo.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="assets/demo/demo.mp4">Download the BLPR demo</a> to watch it.
+          </video>
+        </div>
+      </div>
+
+      <div id="project-highlights" class="contributions-band">
+        <div class="contributions container">
+          <article><span class="contribution-label">Object detection · BLPR-A</span><h2><span class="metric-line">7,308 <span class="metric-unit">car boxes</span></span><span class="metric-line">5,236 <span class="metric-unit">plate boxes</span></span></h2><p>Bounding-box annotations across 3,541 real street images.</p></article>
+          <article><span class="contribution-label">Character recognition · BLPR-C</span><h2>520 <span class="metric-unit">original plate crops</span></h2><p>Bolivian license plates annotated at character level, with 4,534 boxes covering characters and plate markings.</p></article>
+          <article><span class="contribution-label">End-to-end recognition · BLPR-D</span><h2>0.2536 <span class="metric-unit">seconds</span></h2><p>Reported mean processing time over 10 trials on the 470-instance held-out evaluation set.</p></article>
+        </div>
+      </div>
+
+      <div class="pipeline-block container">
+        <div class="pipeline-copy"><p class="eyebrow">Inside the framework</p><h2>From scene to plate text</h2><p>YOLO detection locates the vehicle and plate. Adaptive preprocessing prepares the crop for OCR; difficult cases are passed to a local Gemma 3 4B vision-language model.</p></div>
+        <figure class="pipeline-figure"><img src="assets/diagrams/pipeline.svg" alt="BLPR pipeline: vehicle and plate detection, geometric rectification, illumination correction, character recognition, confidence checking, and Gemma 3 fallback" width="3117" height="1623" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="dataset" class="section dataset-section" aria-labelledby="dataset-title">
+      <div class="container">
+        <div class="section-heading"><div><h2 id="dataset-title">The BLPR dataset</h2></div></div>
+        <div class="table-scroll" role="region" aria-label="Dataset comparison, scroll horizontally on small screens" tabindex="0">
+          <table class="dataset-table" aria-label="BLPR dataset comparison">
+            <thead><tr><th scope="col">Dataset</th><th scope="col">Samples</th><th scope="col">Data type</th><th scope="col">Primary use</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="#blpr-a">BLPR-A</a></th><td><strong>3,541</strong> images</td><td>Real street scenes</td><td>Vehicle and plate detection in La Paz; 12,544 bounding boxes</td></tr>
+              <tr><th scope="row"><a href="#blpr-b">BLPR-B</a></th><td><strong>49,392</strong> renders</td><td>Synthetic Blender images</td><td>Detector pretraining across viewpoint, light, obstruction, and weather variations</td></tr>
+              <tr><th scope="row"><a href="#blpr-c">BLPR-C</a></th><td><span><strong>520</strong> original</span><span><strong>1,374</strong> balanced</span><span><strong>9,615</strong> augmented</span></td><td>Real and augmented plate crops</td><td>Character-level OCR with class balancing and geometric/noise augmentation</td></tr>
+              <tr><th scope="row"><a href="#blpr-d">BLPR-D</a></th><td><strong>727</strong> images</td><td>Real street scenes</td><td>Calibration and held-out evaluation with plate text and capture metadata</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article id="blpr-a" class="dataset-detail" aria-labelledby="a-title">
+          <div class="dataset-heading"><div><h3 id="a-title">BLPR-A · Vehicle and plate detection</h3></div><span class="dataset-type">Real imagery</span></div>
+          <p class="dataset-description">Collected under La Paz street conditions, BLPR-A pairs real urban images with vehicle and license plate bounding boxes. It supports detection in scenes with varied viewpoints, vehicle scale, and background complexity.</p>
+          <dl id="stats-A" class="stat-strip"><div><dt>3,541</dt><dd>Street images</dd></div><div><dt>7,308</dt><dd>Car bounding boxes</dd></div><div><dt>5,236</dt><dd>Plate bounding boxes</dd></div><div><dt>12,544</dt><dd>Total bounding boxes</dd></div></dl>
+          <div class="gallery-heading"><div class="legend"><span class="legend-item"><i class="legend-swatch vehicle"></i>Vehicle</span><span class="legend-item"><i class="legend-swatch plate"></i>License plate</span></div></div>
+          <div id="gallery-A" class="sample-grid" aria-label="BLPR-A sample gallery"></div>
+        </article>
+
+        <article id="blpr-b" class="dataset-detail synthetic-detail" aria-labelledby="b-title">
+          <div class="dataset-heading"><div><h3 id="b-title">BLPR-B · Synthetic pretraining</h3></div><span class="dataset-type">Blender renders</span></div>
+          <div class="synthetic-layout">
+            <div class="synthetic-copy">
+              <p class="dataset-description">BLPR-B contains Blender-generated vehicle and plate images with controlled viewpoint, lighting, weather, and obstruction variations. It pretrains the detector before fine-tuning on real BLPR-A street images.</p>
+              <dl id="stats-B" class="stat-strip"><div><dt>49,392</dt><dd>Synthetic renders</dd></div><div><dt>36</dt><dd>Unique plate numbers</dd></div></dl>
+              <dl class="synthetic-insights">
+                <div><dt>5 vehicle models · 3 colors each</dt><dd>Different vehicle appearances are combined with systematically varied camera viewpoints and light intensity.</dd></div>
+                <div><dt>5,292 original + 1,764 obstructed images</dt><dd>Unobstructed and obstructed scenes form the base collection for augmentation.</dd></div>
+                <div><dt>42,336 weather and lighting augmentations</dt><dd>Six conditions cover rain, snowflakes, clouds, fog, sun flare, and luminosity variation.</dd></div>
+              </dl>
+            </div>
+            <div class="synthetic-gallery">
+              <div id="gallery-B" class="sample-grid" aria-label="BLPR-B synthetic samples from the paper"></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="blpr-c" class="dataset-detail" aria-labelledby="c-title">
+          <div class="dataset-heading"><div><h3 id="c-title">BLPR-C · Character recognition</h3></div><span class="dataset-type">Plate crops</span></div>
+          <p class="dataset-description">Real plate crops provide character-level annotations for OCR. A balanced variant contains 1,374 images to reduce character-class imbalance during training. Geometric and noise augmentation further expand the collection, while the original crops preserve the detail and irregularities of real plates.</p>
+          <dl id="stats-C" class="stat-strip"><div><dt>4,534</dt><dd>Original annotation boxes</dd></div><div><dt>33</dt><dd>Original label classes</dd></div><div><dt>12,096</dt><dd>Balanced annotation boxes</dd></div></dl>
+          <div class="gallery-heading"><div class="legend"><span class="legend-item"><i class="legend-swatch character"></i>Annotated character or symbol</span></div></div>
+          <div id="gallery-C" class="sample-grid plate-grid" aria-label="BLPR-C sample gallery"></div>
+        </article>
+
+        <article id="blpr-d" class="dataset-detail" aria-labelledby="d-title">
+          <div class="dataset-heading"><div><h3 id="d-title">BLPR-D · Calibration and evaluation</h3></div><span class="dataset-type">Real imagery + metadata</span></div>
+          <p class="dataset-description">BLPR-D supports calibration and held-out evaluation on real street imagery. Plate transcriptions are paired with capture metadata in the held-out subset, including illumination in lux, distance, and angle.</p>
+          <dl id="stats-D" class="stat-strip"><div><dt>727</dt><dd>Published image count</dd></div><div><dt>470</dt><dd>Held-out evaluation instances</dd></div></dl>
+          <div class="gallery-heading"><span class="annotation-note">Ground-truth text + capture metadata</span></div>
+          <div id="gallery-D" class="sample-grid" aria-label="BLPR-D sample gallery"></div>
+        </article>
+        <noscript><p class="notice">Enable JavaScript to explore the interactive sample galleries. Dataset descriptions, access instructions, and citation remain available below.</p></noscript>
+      </div>
+    </section>
+
+    <section id="access" class="section access-section" aria-labelledby="access-title">
+      <div class="container access-layout"><div><h2 id="access-title">Dataset access</h2><p>The BLPR dataset is free to researchers from educational or research institutes for <strong>non-commercial academic research</strong>, subject to the dataset license agreement.</p><a class="button primary" href="https://github.com/EdwinTSalcedo/BLPR/blob/main/license-agreement.pdf" target="_blank" rel="noopener noreferrer">Read the license agreement <span class="file-type">PDF</span></a><p class="project-license"><a class="text-link" href="https://github.com/EdwinTSalcedo/BLPR/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Project license</a></p></div>
+        <div class="access-instructions"><ol><li><h3>Read and complete the agreement</h3><p>Download and complete the dataset license agreement for non-commercial academic research.</p></li><li><h3>Email the signed agreement</h3><p>Send it to <a href="mailto:e.r.salcedoaliaga@qmul.ac.uk?subject=BLPR%20Dataset%20Access%20Request">Edwin Salcedo</a> or <a href="mailto:guillermo.auza@ucb.edu.bo?subject=BLPR%20Dataset%20Access%20Request">Guillermo J. Auza Banegas</a> using a valid university account (.edu, .ac, or similar). Use the subject <strong>BLPR Dataset Access Request</strong>.</p></li><li><h3>Receive your download link</h3><p>Replies generally arrive within <strong>1–5 business days</strong>. If you have not received a response, check your spam or junk folder.</p></li></ol><p class="access-footnote">Access is for researchers at educational or research institutes. Requests that do not follow these instructions may not receive a response.</p></div>
+      </div>
+    </section>
+
+    <section id="team" class="section team-section" aria-labelledby="team-title">
+      <div class="container"><div class="section-heading"><div><h2 id="team-title">Our Team</h2></div></div>
+        <div class="team-grid">
+          <article class="team-card"><a class="portrait-link" href="https://www.linkedin.com/in/guillermo-a-358247253/" aria-label="Guillermo J. Auza Banegas on LinkedIn"><img class="portrait" src="assets/team/guillermo.webp" alt="" width="200" height="200" loading="lazy"></a><h3><a href="https://www.linkedin.com/in/guillermo-a-358247253/" aria-label="Guillermo J. Auza Banegas on LinkedIn">Guillermo J.<br>Auza Banegas</a></h3></article>
+          <article class="team-card"><a class="portrait-link" href="https://www.linkedin.com/in/calvimontes-diego/" aria-label="Diego A. Calvimontes Vera on LinkedIn"><img class="portrait" src="assets/team/diego.webp" alt="" width="200" height="200" loading="lazy"></a><h3><a href="https://www.linkedin.com/in/calvimontes-diego/" aria-label="Diego A. Calvimontes Vera on LinkedIn">Diego A.<br>Calvimontes Vera</a></h3></article>
+          <article class="team-card"><a class="portrait-link" href="https://www.linkedin.com/in/natalia-condori-864520287/" aria-label="Natalia L. Condori Peredo on LinkedIn"><img class="portrait" src="assets/team/natalia.jpg" alt="" width="200" height="200" loading="lazy"></a><h3><a href="https://www.linkedin.com/in/natalia-condori-864520287/" aria-label="Natalia L. Condori Peredo on LinkedIn">Natalia L.<br>Condori Peredo</a></h3></article>
+          <article class="team-card"><a class="portrait-link" href="https://www.linkedin.com/in/edwinsalcedo" aria-label="Edwin Salcedo on LinkedIn"><img class="portrait" src="assets/team/edwin.webp" alt="" width="200" height="200" loading="lazy"></a><h3><a href="https://www.linkedin.com/in/edwinsalcedo" aria-label="Edwin Salcedo on LinkedIn">Edwin<br>Salcedo</a></h3></article>
+          <article class="team-card"><a class="portrait-link" href="https://www.linkedin.com/in/sergio-castro-sandoval-663a78347/" aria-label="Sergio S. Castro Sandoval on LinkedIn"><img class="portrait" src="assets/team/sergio.webp" alt="" width="200" height="200" loading="lazy"></a><h3><a href="https://www.linkedin.com/in/sergio-castro-sandoval-663a78347/" aria-label="Sergio S. Castro Sandoval on LinkedIn">Sergio S.<br>Castro Sandoval</a></h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section citation-section" aria-labelledby="citation-title">
+      <div class="container citation-layout"><div><h2 id="citation-title">Citation</h2><p>If you use the framework or dataset in your research, please cite our paper.</p><p class="citation-publication">MICAI 2026<br>Springer · Volume 17150 · 2027<br>Pages 458–484</p><a class="text-link" href="https://doi.org/10.1007/978-3-032-44179-9_28">View the publication</a></div>
+        <div class="citation-panel"><div class="code-toolbar"><span>BibTeX</span><button id="copy-citation" type="button">Copy BibTeX</button></div><pre tabindex="0" aria-label="BLPR BibTeX citation"><code id="bibtex">@inproceedings{AuzaBanegas2027BLPR,
+  title     = {BLPR: Robust License Plate Recognition Under Viewpoint and Illumination Variations via Confidence-Driven VLM Fallback},
+  author    = {Auza Banegas, Guillermo J. and Calvimontes Vera, Diego A. and Condori Peredo, Natalia L. and Salcedo, Edwin and Castro Sandoval, Sergio S.},
+  booktitle = {MICAI 2026},
+  series    = {Lecture Notes in Artificial Intelligence},
+  volume    = {17150},
+  pages     = {458--484},
+  publisher = {Springer},
+  year      = {2027},
+  doi       = {10.1007/978-3-032-44179-9_28}
+}</code></pre><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sample-dialog" class="sample-dialog" aria-labelledby="sample-title">
+    <div class="dialog-header"><div><h2 id="sample-title">Dataset sample</h2></div><button id="sample-close" class="icon-button" type="button" aria-label="Close sample viewer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div id="sample-detail"></div>
+    <div class="dialog-controls"><label class="annotation-toggle" data-annotation-control><input id="sample-boxes" type="checkbox" checked> Show annotations</label><div class="sample-pagination"><button id="sample-prev" type="button">Previous</button><span id="sample-counter" aria-live="polite"></span><button id="sample-next" type="button">Next</button></div></div>
+  </dialog>
+</body>
+</html>
