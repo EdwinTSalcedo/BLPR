@@ -11,8 +11,8 @@ PICTURES_DIR = REPO_ROOT / "assets" / "pictures"
 INFERENCE_DIR = REPO_ROOT / "assets" / "inference"
 INFERENCE_PICTURES_DIR = INFERENCE_DIR / "pictures"
 MODELS_DIR = REPO_ROOT / "models"
-PLATE_MODEL = MODELS_DIR / "best_lpd.pt"
-CHAR_MODEL = MODELS_DIR / "best_lpr.pt"
+PLATE_MODEL = MODELS_DIR / "lpd.pt"
+CHAR_MODEL = MODELS_DIR / "lpr.pt"
 CONFIDENCE_THRESHOLD = 0.15
 IGNORED_STRINGS = ["BOLIVIA", "_"]
 MIN_CHARS_THRESHOLD = 6
@@ -31,7 +31,7 @@ class LLMPlateReader:
             description="You are a precise License Plate Recognition system.",
             instructions=[
                 "Return ONLY the alphanumeric characters seen on the plate.",
-                "Do not include country names like BOLIVIA.",
+                "Exclude BOLIVIA and the separate upper-right department letter.",
                 "No markdown, no explanations, no spaces.",
             ],
         )
@@ -199,6 +199,56 @@ def smart_perspective_router(roi):
 
     return roi
 
+PLATE_CLASSES = {"plate", "placa", "license plate", "licence plate"}
+VEHICLE_CLASSES = {"car", "truck", "bus", "motorcycle", "motorbike",
+                   "vehicle", "auto", "vehiculo", "vehículo"}
+
+
+def vehicle_and_plate_boxes(result, names):
+    """Collect vehicle boxes and all positive-area plate detections independently."""
+    vehicles, plates = [], []
+    if result.boxes is not None:
+        for box in result.boxes:
+            label = names[int(box.cls[0].item())].lower()
+            if label in VEHICLE_CLASSES:
+                vehicles.append((*box.xyxy[0].tolist(), label))
+            elif label in PLATE_CLASSES:
+                left, top, right, bottom = box.xyxy[0].tolist()
+                if left < right and top < bottom:
+                    plates.append(box)
+    return vehicles, plates
+
+
+def ordered_plate_characters(chars):
+    """Order the serial and exclude an isolated upper-right departmental marker."""
+    if not chars:
+        return []
+    chars.sort(key=lambda x: x['cy'])
+    lines = []
+    current_line = [chars[0]]
+
+    for char in chars[1:]:
+        prev_char = current_line[-1]
+        if (char['cy'] - prev_char['cy']) > (prev_char['h'] * 0.5):
+            lines.append(current_line)
+            current_line = [char]
+        else:
+            current_line.append(char)
+    lines.append(current_line)
+
+    if len(lines) >= 2 and len(lines[0]) == 1:
+        marker = lines[0][0]
+        serial_line = max(lines[1:], key=len)
+        if (marker['char'] in {'B', 'C', 'H', 'L', 'N', 'O', 'P', 'S', 'T'}
+                and len(serial_line) >= 2
+                and marker['cx'] > np.median([c['cx'] for c in serial_line])
+                and marker['cy'] + marker['h'] / 2 <= np.median([
+                    c['cy'] - c['h'] / 2 for c in serial_line
+                ])):
+            lines.pop(0)
+    return [char for line in lines for char in sorted(line, key=lambda c: c['cx'])]
+
+
 def run_ocr(roi_img, model):
     roi_resized = cv2.resize(roi_img, (1020, 730), interpolation=cv2.INTER_CUBIC)
 
@@ -224,28 +274,10 @@ def run_ocr(roi_img, model):
 
     if not chars: return "", 0.0, 0.0, 0
 
-    chars.sort(key=lambda x: x['cy'])
-    lines = []
-    current_line = [chars[0]]
-
-    for char in chars[1:]:
-        prev_char = current_line[-1]
-        if (char['cy'] - prev_char['cy']) > (prev_char['h'] * 0.5):
-            lines.append(current_line)
-            current_line = [char]
-        else:
-            current_line.append(char)
-    lines.append(current_line)
-
-    final_text = ""
-    confs = []
-    for line in lines:
-        line.sort(key=lambda x: x['cx'])
-        for char in line:
-            final_text += char['char']
-            confs.append(char['conf'])
-
-    return final_text, max(confs), min(confs), len(final_text)
+    ordered = ordered_plate_characters(chars)
+    confs = [char['conf'] for char in ordered]
+    text = "".join(char['char'] for char in ordered)
+    return text, max(confs), min(confs), len(text)
 
 
 def recognize_plate(roi, char_model, llm_reader=None):

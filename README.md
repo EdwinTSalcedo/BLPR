@@ -23,7 +23,7 @@
 
 ## Overview
 
-**BLPR** is a modular License Plate Detection and Recognition (LPDR) framework for Bolivian license plates in unconstrained urban environments, BLPR addresses two major challenges in real-world recognition: viewpoint distortion and illumination variation. The framework integrates YOLO-based vehicle and license plate detection, adaptive geometric rectification, illumination-aware photometric correction, YOLO-based character recognition, and a confidence-driven Gemma 3 4B vision-language model (VLM) fallback for ambiguous cases. It is evaluated on the BLPR dataset suite, the first Bolivian LPDR dataset developed for academic research, providing an open-source foundation for further research and practical applications.
+**BLPR** is a modular License Plate Detection and Recognition (LPDR) framework for Bolivian license plates in unconstrained urban environments. It addresses two major challenges in real-world recognition: viewpoint distortion and illumination variation. The framework integrates YOLO-based vehicle and license plate detection, adaptive geometric rectification, illumination-aware photometric correction, YOLO-based character recognition, and a confidence-driven Gemma 3 4B vision-language model (VLM) fallback for ambiguous cases. It is evaluated on the BLPR dataset suite, the first Bolivian LPDR dataset developed for academic research, providing an open-source foundation for further research and practical applications.
 
 <p align="center"><img src="assets/animation/pipeline-animated.svg" width="90%" alt="BLPR pipeline with animated arrows"></p>
 
@@ -37,13 +37,13 @@
 
 The BLPR pipeline consists of five steps:
 
-1. **Vehicle and Plate Detection:** A YOLO26n detector locates cars and plates with a confidence threshold of 0.50. Plate detections are spatially validated against detected vehicles, then cropped with a 10-pixel margin.
+1. **Vehicle and Plate Detection:** A YOLO26n detector locates cars and plates with a confidence threshold of 0.50. The implementation considers each detected plate independently of vehicle detections, including when the detector finds no vehicle in the frame. Plate crops include a 10-pixel margin.
 
 2. **Geometric Rectification:** A CLAHE-assisted contour scout estimates plate foreshortening and tilt. A homography is applied when the foreshortening ratio exceeds 1.20 or the tilt exceeds 12.5 degrees, subject to a 30% width guardrail. Low-distortion plates use denoising and morphological processing, while moderate cases are left unchanged.
 
 3. **Illumination Correction:** The ROI is converted to HSV and the Value channel is analyzed. Correction is skipped when contrast exceeds 40 or mean brightness is between 80 and 160; otherwise, dynamic gamma correction is clamped between 0.7 and 1.4.
 
-4. **Character Recognition:** A YOLO26x OCR model detects individual characters at 1024 × 1024 resolution. The `BOLIVIA` and separator classes are filtered out, characters are sorted into lines, and the upper-right department code is excluded from the final text.
+4. **Character Recognition:** A YOLO26x OCR model detects individual characters at 1024 × 1024 resolution. After filtering the `BOLIVIA` and separator classes, the OCR groups characters into lines. It excludes a recognized department letter when it appears alone above and to the right of the main serial line, then reads each line from left to right.
 
 5. **VLM Fallback:** If fewer than six characters are detected, or if the lowest character confidence is less than 15% of the highest, the preprocessed ROI is passed to a local Gemma3 4B model, which returns only the plate’s alphanumeric text.
 
@@ -51,7 +51,7 @@ The BLPR pipeline consists of five steps:
 
 ```bash
 git clone --recursive git@github.com:EdwinTSalcedo/BLPR.git blpr
-cd BLPR
+cd blpr
 ```
 
 Using `requirements.txt`:
@@ -68,6 +68,15 @@ Using `pyproject.toml`:
 conda create -n blpr python=3.13
 conda activate blpr
 pip install -e .
+```
+
+### Model checkpoints
+
+`lpd.pt` is the YOLO26n vehicle and license plate detector. `lpr.pt` is the YOLO26x character recognizer. Both checkpoints are hosted in the [BLPR models repository on Hugging Face](https://huggingface.co/edwinsalcedo/blpr-models).
+
+```bash
+python -m pip install huggingface_hub
+hf download edwinsalcedo/blpr-models lpd.pt lpr.pt --local-dir models
 ```
 
 ### VLM Fallback
@@ -103,7 +112,7 @@ ollama list
 
 `src/test_pipeline.py` runs plate detection, adaptive preprocessing, OCR, and VLM fallback on sample images. It saves annotated copies with plate bounding boxes, recognized text beside each box, and a summary in the top-left corner.
 
-Expected runtime layout:
+After extracting the checkpoints, inference uses the following paths.
 
 ```text
 BLPR/
@@ -117,8 +126,8 @@ BLPR/
 │       ├── pictures/
 │       └── videos/
 ├── models/
-│   ├── best_lpd.pt
-│   └── best_lpr.pt
+│   ├── lpd.pt
+│   └── lpr.pt
 └── src/
     └── test_pipeline.py
 ```
@@ -135,7 +144,7 @@ Use `--data-dir PATH` and `--output-dir PATH` to select other folders, or `--no-
 
 ### Video demo pipeline
 
-The demo uses the same checkpoints as `test_pipeline.py`: `models/best_lpd.pt` for plate detection and `models/best_lpr.pt` for OCR. By default it reads `assets/videos/video.mp4` and writes `assets/inference/videos/video.mp4`; it creates the output folder automatically. Run:
+The video demo uses the same checkpoints as `test_pipeline.py`. By default it reads `assets/videos/video.mp4` and writes `assets/inference/videos/video.mp4`, creating the output folder as needed.
 
 ```bash
 python src/demo_pipeline.py --no-preview
@@ -160,7 +169,7 @@ The BLPR dataset suite is designed to support detection, OCR, robustness evaluat
 
 The BLPR dataset is released for academic research only and is free to researchers from educational or research institutes for **non-commercial purposes**.
 
-To request access, read and complete [**the dataset license agreement**](./license-agreement.pdf), then email the signed agreement to [Edwin Salcedo](mailto:e.r.salcedoaliaga@qmul.ac.uk) or [Guillermo J. Auza Banegas](mailto:guillermo.auza@ucb.edu.bo). Use the subject line **BLPR Dataset Access Request** and send the email from a valid university account (.edu, .ac or similar). Requests are for non-commercial academic research by researchers at educational or research institutes.
+To request access, read and complete [**the dataset license agreement**](./license-agreement.pdf), then email the signed agreement to [Edwin Salcedo](mailto:e.r.salcedoaliaga@qmul.ac.uk) and [Guillermo J. Auza Banegas](mailto:guillermo.auza@ucb.edu.bo). Use the subject line **[BLPR] Dataset Access Request** and send the email from a valid university account (.edu, .ac or similar). Requests are for non-commercial academic research by researchers at educational or research institutes.
 
 In general, you will receive a download link within 1-5 business days. If you do not receive it within this timeframe, please check your spam/junk folder. Failure to follow the instructions above may result in no response.
 
@@ -205,9 +214,9 @@ BLPR improves F1 in all three conditions shown below, with the largest gains und
 | Low light | 0.5291 | 0.8928 | Photometric correction and fallback improve recognition in low-light conditions. |
 | Tilted viewpoint | 0.9324 | 0.9374 | BLPR gives a smaller improvement while avoiding unnecessary preprocessing. |
 
-### Zero-Shot Cross-Domain Evaluation
+### Cross-Domain Evaluation
 
-The table reports zero-shot performance across the listed datasets:
+The four external datasets were evaluated zero-shot, using the detector and OCR model trained on Bolivian plates.
 
 | Dataset | Average Levenshtein Similarity | Precision |
 |---------|--------------------|-----------|
@@ -215,17 +224,13 @@ The table reports zero-shot performance across the listed datasets:
 | UFPR-ALPR | 0.7827 | 0.8752 |
 | AOLP | 0.8425 | 0.9569 |
 | RodoSol-ALPR | 0.7028 | 0.8389 |
-| BLPR-D | 0.8960 | 0.9102 |
+| BLPR-D (in-domain reference) | 0.8960 | 0.9102 |
 
-### Reproducing the Evaluation
-
-Run `src/evaluate_performance.py` to compare predictions with ground-truth plate text and print the evaluation tables and ablation analysis:
+### Evaluate the Sample Images
 
 ```bash
-python src/evaluate_performance.py
+python src/evaluate_performance.py --data-dir assets/pictures
 ```
-
-Place the CSV and all referenced images in the same folder. The CSV must contain `imagen`, `plate1` through `plate5`, `distance1` through `distance5`, and `angle`. To evaluate another labeled dataset, pass its folder with `--data-dir PATH`.
 
 ## Project Structure
 
@@ -233,7 +238,6 @@ Place the CSV and all referenced images in the same folder. The CSV must contain
 BLPR/
 ├── .gitignore
 ├── README.md
-├── TODO.md
 ├── LICENSE
 ├── license-agreement.pdf
 ├── pyproject.toml
@@ -253,13 +257,9 @@ BLPR/
 │       ├── pictures/             # annotated sample images
 │       └── videos/
 │           └── video.mp4         # annotated video
-├── docs/                         # local paper files, ignored by Git
-├── scripts/
-│   ├── animate_pipeline.py
-│   └── pipeline.jpg
 ├── models/
-│   ├── best_lpd.pt
-│   └── best_lpr.pt
+│   ├── lpd.pt                    # YOLO26n vehicle and plate detector
+│   └── lpr.pt                    # YOLO26x character recognizer
 └── src/
     ├── blpr_pipeline.py
     ├── evaluate_performance.py
@@ -280,12 +280,6 @@ The images below show three example outputs from the BLPR inference pipeline.
     <td><img src="assets/demo/IMG_20251111_134513.jpg"  width="100%"></td>
   </tr>
 </table>
-
-## License
-
-The [License](./LICENSE) covers the project materials, including code, model weights, documentation, and images. It permits non-commercial academic research and education and requires citation of the
-paper for every reuse. The BLPR datasets are also subject to the separate
-[dataset agreement](./license-agreement.pdf).
 
 ## Citation
 

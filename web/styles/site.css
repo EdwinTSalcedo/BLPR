@@ -93,7 +93,7 @@ h1 { font-size: clamp(2.25rem, 3.6vw, 3.15rem); font-weight: 700; margin-bottom:
 .pipeline-copy h2 { font-size: 1.8rem; }
 .pipeline-copy p:not(.eyebrow) { font-size: .93rem; }
 .pipeline-figure { margin: 0; min-width: 0; }
-.pipeline-figure img { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.pipeline-figure img { width: 100%; height: auto; }
 .dataset-section { background: var(--pale); border-block: 1px solid var(--line); }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 50px; margin-bottom: 32px; }
 .section-heading h2 { margin-bottom: 0; }

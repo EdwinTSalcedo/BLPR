@@ -18,6 +18,7 @@ from blpr_pipeline import (
     context_heur_ad_gamma,
     run_ocr,
     smart_perspective_router,
+    vehicle_and_plate_boxes,
 )
 
 LABELS_FILE = "labels.csv"
@@ -117,12 +118,12 @@ def main(argv=None):
 
         rois = []
         for result in plate_results:
-            for box in result.boxes:
-                if plate_model.names[int(box.cls)].lower() in ["plate", "placa"]:
-                    x1, y1, x2, y2 = map(int, box.xyxy[0])
-                    pad_x1, pad_y1 = max(x1-10, 0), max(y1-10, 0)
-                    roi = original_img[pad_y1:y2+10, pad_x1:x2+10]
-                    rois.append(roi)
+            _, plates = vehicle_and_plate_boxes(result, plate_model.names)
+            for box in plates:
+                x1, y1, x2, y2 = map(int, box.xyxy[0])
+                pad_x1, pad_y1 = max(x1-10, 0), max(y1-10, 0)
+                roi = original_img[pad_y1:y2+10, pad_x1:x2+10]
+                rois.append(roi)
 
         if not rois:
             lpd_misses += len(ground_truths)

@@ -3,6 +3,8 @@ docs/
 !/assets/inference/.gitkeep
 TODO.md
 models/best_lpr_5.pt
+/models/lpd.pt
+/models/lpr.pt
 __pycache__/
 *.py[cod]
 .DS_Store

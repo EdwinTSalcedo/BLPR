@@ -157,7 +157,12 @@
     const samples = datasets[currentDataset]?.samples || [];
     const sample = samples[currentIndex];
     if (!sample || !detail) return;
-    document.querySelector("#sample-title").textContent = `BLPR-${currentDataset} · ${sample.title || sample.id}`;
+    const title = sample.title || sample.id;
+    const viewpoint = title.match(/^(Viewpoint variant) (\d+)$/);
+    const localizedTitle = viewpoint
+      ? `${window.BLPR_I18N?.translateText(viewpoint[1]) || viewpoint[1]} ${viewpoint[2]}`
+      : window.BLPR_I18N?.translateText(title) || title;
+    document.querySelector("#sample-title").textContent = `BLPR-${currentDataset} · ${localizedTitle}`;
     const of = window.BLPR_I18N?.translateText("of") || "of";
     document.querySelector("#sample-counter").textContent = `${currentIndex + 1} ${of} ${samples.length}`;
     detail.replaceChildren(sampleImage(sample, { detailed: true, eager: true }));

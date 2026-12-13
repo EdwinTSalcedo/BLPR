@@ -16,10 +16,15 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
+if __package__:
+    from .blpr_pipeline import ordered_plate_characters, vehicle_and_plate_boxes
+else:
+    from blpr_pipeline import ordered_plate_characters, vehicle_and_plate_boxes
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = REPO_ROOT / "models"
-DEFAULT_PLATE_MODEL = MODELS_DIR / "best_lpd.pt"
-DEFAULT_CHAR_MODEL = MODELS_DIR / "best_lpr.pt"
+DEFAULT_PLATE_MODEL = MODELS_DIR / "lpd.pt"
+DEFAULT_CHAR_MODEL = MODELS_DIR / "lpr.pt"
 DEFAULT_VIDEO_INPUT = REPO_ROOT / "assets" / "videos" / "video.mp4"
 DEFAULT_VIDEO_OUTPUT = REPO_ROOT / "assets" / "inference" / "videos" / "video.mp4"
 
@@ -97,10 +102,6 @@ COLOR_TEXT_LOCK = (0,   255, 255)
 FONT            = cv2.FONT_HERSHEY_DUPLEX
 FONT_SCALE      = 0.75
 THICKNESS       = 2
-
-PLATE_CLASSES   = {"plate", "placa", "license plate", "licence plate"}
-VEHICLE_CLASSES = {"car", "truck", "bus", "motorcycle", "motorbike",
-                   "vehicle", "auto", "vehiculo"}
 
 MIN_VOTES_TO_LOCK = 3
 TRACK_BUFFER_SECONDS = 2.0
@@ -223,7 +224,7 @@ class VoteBuffer:
         self._best       = (winner, all(vlm_flags))
         self._best_votes = votes
         
-        if votes >= MIN_VOTES_TO_LOCK and len(winner) >= self._min_chars
+        if votes >= MIN_VOTES_TO_LOCK and len(winner) >= self._min_chars:
             self._locked = self._best
         else:
             weighted_text = self._weighted_character_consensus()
@@ -314,7 +315,7 @@ class LLMPlateReader:
     _DESC  = "You are a precise License Plate Recognition system."
     _INSTR = [
         "Return ONLY the alphanumeric characters seen on the plate.",
-        "Do not include country names like BOLIVIA.",
+        "Exclude BOLIVIA and the separate upper-right department letter.",
         "No markdown, no explanations, no spaces.",
     ]
 
@@ -516,22 +517,18 @@ def run_ocr(roi_img: np.ndarray, char_model, conf_threshold: float,
             x1, y1, x2, y2 = box.xyxy[0].cpu().numpy()
             conf = float(box.conf[0].item())
             ignored = char_str.upper() in IGNORED_STRINGS or "_" in char_str
-            detections.append({
-                "char":    char_str,
-                "bbox":    (float(x1), float(y1), float(x2), float(y2)),
-                "conf":    conf,
-                "ignored": ignored,
-            })
-            if ignored:
-                continue
-            chars.append({
+            detection = {
                 "char": char_str,
-                "cx":   (x1 + x2) / 2,
-                "cy":   (y1 + y2) / 2,
-                "h":    y2 - y1,
+                "cx": (x1 + x2) / 2,
+                "cy": (y1 + y2) / 2,
+                "h": y2 - y1,
                 "bbox": (float(x1), float(y1), float(x2), float(y2)),
                 "conf": conf,
-            })
+                "ignored": True,
+            }
+            detections.append(detection)
+            if not ignored:
+                chars.append(detection)
 
     if not chars:
         if return_debug:
@@ -542,25 +539,13 @@ def run_ocr(roi_img: np.ndarray, char_model, conf_threshold: float,
             }
         return "", 0.0, 0
 
-    chars.sort(key=lambda c: c["cy"])
-    lines, current = [], [chars[0]]
-    for c in chars[1:]:
-        if (c["cy"] - current[-1]["cy"]) > (current[-1]["h"] * 0.5):
-            lines.append(current)
-            current = [c]
-        else:
-            current.append(c)
-    lines.append(current)
-
-    text, confs, ordered_chars = "", [], []
-    for line in lines:
-        line.sort(key=lambda c: c["cx"])
-        for c in line:
-            text += c["char"]
-            confs.append(c["conf"])
-            ordered_chars.append(c)
+    ordered_chars = ordered_plate_characters(chars)
+    text = "".join(c["char"] for c in ordered_chars)
+    confs = [c["conf"] for c in ordered_chars]
 
     if return_debug:
+        for char in ordered_chars:
+            char["ignored"] = False
         return text, min(confs) if confs else 0.0, len(text), {
             "detections": detections,
             "ordered_chars": ordered_chars,
@@ -939,15 +924,13 @@ def process_video(args):
         vehicle_boxes   = []
 
         for result in det_results:
-            for box in result.boxes:
-                cls_name = plate_model.names[int(box.cls[0])].lower()
-                x1, y1, x2, y2 = map(int, box.xyxy[0])
-                conf = float(box.conf[0])
-                if cls_name in PLATE_CLASSES:
-                    raw_plate_xyxy.append([x1, y1, x2, y2])
-                    raw_plate_confs.append(conf)
-                elif cls_name in VEHICLE_CLASSES and not args.no_vehicles:
-                    vehicle_boxes.append((x1, y1, x2, y2, cls_name))
+            vehicles, plates = vehicle_and_plate_boxes(result, plate_model.names)
+            if not args.no_vehicles:
+                vehicle_boxes.extend((int(x1), int(y1), int(x2), int(y2), name)
+                                     for x1, y1, x2, y2, name in vehicles)
+            for box in plates:
+                raw_plate_xyxy.append(list(map(int, box.xyxy[0])))
+                raw_plate_confs.append(float(box.conf[0]))
 
         if raw_plate_xyxy:
             sv_dets = sv.Detections(

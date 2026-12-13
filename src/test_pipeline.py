@@ -16,6 +16,7 @@ from blpr_pipeline import (
     PLATE_MODEL,
     PICTURES_DIR,
     recognize_plate,
+    vehicle_and_plate_boxes,
 )
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
@@ -34,13 +35,8 @@ def infer_image(image, plate_model, char_model, llm_reader=None):
     height, width = image.shape[:2]
     detections = []
     for result in plate_model.predict(image, verbose=False, conf=0.5):
-        if result.boxes is None:
-            continue
-        for box in result.boxes:
-            class_id = int(box.cls[0].item())
-            if str(plate_model.names[class_id]).lower() not in {"plate", "placa"}:
-                continue
-
+        _, plates = vehicle_and_plate_boxes(result, plate_model.names)
+        for box in plates:
             x1, y1, x2, y2 = map(int, box.xyxy[0].cpu().numpy())
             x1, y1 = max(0, min(x1, width - 1)), max(0, min(y1, height - 1))
             x2, y2 = max(0, min(x2, width)), max(0, min(y2, height))
