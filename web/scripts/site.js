@@ -168,7 +168,7 @@
     detail.replaceChildren(sampleImage(sample, { detailed: true, eager: true }));
     if (sample.caption && currentDataset !== "D") detail.append(element("p", "detail-caption", sampleCaption(sample, currentDataset)));
 
-    if (sample.metadata?.length) {
+    if (currentDataset !== "A" && sample.metadata?.length) {
       const metadata = element("dl", "sample-metadata");
       for (const item of sample.metadata) {
         const pair = element("div");
@@ -176,22 +176,6 @@
         metadata.append(pair);
       }
       detail.append(metadata);
-    }
-
-    if (sample.boxes?.length) {
-      const counts = new Map();
-      for (const box of sample.boxes) {
-        const label = String(box.label || box.kind || "object");
-        counts.set(label, (counts.get(label) || 0) + 1);
-      }
-      const labels = [...counts].map(([label, count]) => {
-        if (!isSpanish()) return `${label} × ${count}`;
-        if (label === "car") return `${count === 1 ? "vehículo" : "vehículos"} × ${count}`;
-        if (label === "plate") return `${count === 1 ? "placa" : "placas"} × ${count}`;
-        return `${window.BLPR_I18N?.translateText(label) || label} × ${count}`;
-      }).join(" · ");
-      const prefix = window.BLPR_I18N?.translateText("Ground-truth annotations:") || "Ground-truth annotations:";
-      detail.append(element("p", "sample-labels", `${prefix} ${labels}`));
     }
 
     if (boxToggle) {

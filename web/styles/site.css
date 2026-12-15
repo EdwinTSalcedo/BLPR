@@ -164,7 +164,6 @@ h1 { font-size: clamp(2.25rem, 3.6vw, 3.15rem); font-weight: 700; margin-bottom:
 .access-instructions li::marker { color: var(--blue); font-weight: 700; }
 .access-instructions h3 { font-size: 1.06rem; margin-bottom: 9px; letter-spacing: -.01em; }
 .access-instructions p { font-size: .89rem; margin: 0; overflow-wrap: anywhere; }
-.access-instructions .access-footnote { color: var(--muted); font-size: .76rem; margin-left: 37px; }
 .team-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 26px; padding-top: 18px; }
 .team-card { text-align: center; }
 .portrait-link { display: inline-block; border-radius: 50%; }
@@ -210,7 +209,6 @@ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; us
 .detail-image img { display: block; width: 100%; height: auto; }
 .annotations-hidden .annotation-overlay { display: none; }
 .detail-caption { margin: 16px 0 0; font-size: .85rem; }
-.sample-labels { font-size: .8rem; overflow-wrap: anywhere; margin: 12px 0 0; }
 .sample-metadata { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px 25px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .sample-metadata dt { color: var(--muted); font-size: .75rem; }
 .sample-metadata dd { color: var(--ink); font-size: .85rem; font-weight: 550; margin: 3px 0 0; overflow-wrap: anywhere; }
