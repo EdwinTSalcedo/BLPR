@@ -1,5 +1,6 @@
 agno>=2.4.7
 colorama>=0.4.6
+huggingface_hub>=1.0
 matplotlib>=3.10.8
 numpy>=2.4.1
 ollama>=0.6.1

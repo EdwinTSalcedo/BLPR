@@ -75,7 +75,6 @@ pip install -e .
 `lpd.pt` is the YOLO26n vehicle and license plate detector. `lpr.pt` is the YOLO26x character recognizer. Both checkpoints are hosted in the [BLPR models repository on Hugging Face](https://huggingface.co/edwinsalcedo/blpr-models).
 
 ```bash
-python -m pip install huggingface_hub
 hf download edwinsalcedo/blpr-models lpd.pt lpr.pt --local-dir models
 ```
 
@@ -112,8 +111,6 @@ ollama list
 
 `src/test_pipeline.py` runs plate detection, adaptive preprocessing, OCR, and VLM fallback on sample images. It saves annotated copies with plate bounding boxes, recognized text beside each box, and a summary in the top-left corner.
 
-After extracting the checkpoints, inference uses the following paths.
-
 ```text
 BLPR/
 ├── assets/
@@ -122,7 +119,7 @@ BLPR/
 │   │   └── <sample_images>
 │   ├── videos/
 │   │   └── video.mp4
-│   └── inference/            # generated outputs, ignored by Git
+│   └── inference/
 │       ├── pictures/
 │       └── videos/
 ├── models/
@@ -253,19 +250,18 @@ BLPR/
 │   ├── pictures/                 # sample images and labels.csv
 │   ├── videos/                   # input videos
 │   │   └── video.mp4
-│   └── inference/                # generated outputs, ignored by Git
+│   └── inference/
 │       ├── pictures/             # annotated sample images
 │       └── videos/
 │           └── video.mp4         # annotated video
-├── models/
-│   ├── lpd.pt                    # YOLO26n vehicle and plate detector
-│   └── lpr.pt                    # YOLO26x character recognizer
 └── src/
     ├── blpr_pipeline.py
     ├── evaluate_performance.py
     ├── test_pipeline.py
     └── demo_pipeline.py
 ```
+
+Downloading the [model checkpoints](#model-checkpoints) from Hugging Face creates the `models/` folder at the repository root and saves `lpd.pt` and `lpr.pt` there.
 
 ## Demo
 

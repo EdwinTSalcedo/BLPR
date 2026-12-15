@@ -1,11 +1,11 @@
-docs/
 /assets/inference/*
 !/assets/inference/.gitkeep
-TODO.md
-models/best_lpr_5.pt
 /models/lpd.pt
 /models/lpr.pt
+/models/lpd.zip
+/models/lpr.zip
 __pycache__/
 *.py[cod]
 .DS_Store
-/assets/website-sources/blpr-b-originals/
+/assets/website-sources/
+/docs/
