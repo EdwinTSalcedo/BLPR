@@ -5,6 +5,7 @@
   <a href="https://doi.org/10.1007/978-3-032-44179-9_28"><img src="https://img.shields.io/badge/%F0%9F%93%8E%20Paper-PDF-red" alt="Paper" height="16"></a>
   <a href="https://arxiv.org/abs/2604.09927"><img src="https://img.shields.io/badge/%F0%9F%93%8E%20arXiv-2604.09927-b31b1b" alt="arXiv" height="16"></a>
   <a href="#blpr-dataset"><img src="https://img.shields.io/badge/%F0%9F%97%83%EF%B8%8F%20Dataset-BLPR-blue" alt="Dataset" height="16"></a>
+  <a href="https://huggingface.co/edwinsalcedo/blpr-models"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Hugging%20Face-FFD21E" alt="BLPR models on Hugging Face" height="16"></a>
   <a href="https://youtu.be/3bNdDPY3axI"><img src="https://img.shields.io/badge/Video%20demo-YouTube-red" alt="Video demo on YouTube" height="16"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/%F0%9F%93%84%20License-Academic-blue" alt="License" height="16"></a>
 </p>
